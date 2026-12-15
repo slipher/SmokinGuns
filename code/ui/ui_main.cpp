@@ -4893,17 +4893,15 @@ static void UI_StopCinematic(int handle) {
 		}
 	}
 }
-
-static void UI_DrawCinematic(int handle, float x, float y, float w, float h) {
-	trap_CIN_SetExtents(handle, x, y, w, h);
-	trap_CIN_DrawCinematic(handle);
-}
-
-static void UI_RunCinematicFrame(int handle) {
-	trap_CIN_RunCinematic(handle);
-}
 #endif
 
+static void UI_DrawCinematic(int handle, float x, float y, float w, float h) {
+	UI_DrawHandlePic(x, y, w, h, handle);
+}
+
+static void UI_RunCinematicFrame(int) {
+	// the renderer advances the video of a shader
+}
 
 /*
 =================
@@ -5046,8 +5044,8 @@ void _UI_Init(const WindowConfig & wc) {
 	uiInfo.uiDC.stopBackgroundTrack = &trap_S_StopBackgroundTrack;
 	uiInfo.uiDC.playCinematic = &UI_PlayCinematic;
 	//uiInfo.uiDC.stopCinematic = &UI_StopCinematic;
-	//uiInfo.uiDC.drawCinematic = &UI_DrawCinematic;
-	//uiInfo.uiDC.runCinematicFrame = &UI_RunCinematicFrame;
+	uiInfo.uiDC.drawCinematic = &UI_DrawCinematic;
+	uiInfo.uiDC.runCinematicFrame = &UI_RunCinematicFrame;
 
 	Init_Display(&uiInfo.uiDC);
 
