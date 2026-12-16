@@ -2,7 +2,7 @@
 cmake_minimum_required(VERSION 3.12)
 project(smokinguns C CXX)
 
-set(DAEMON_DIR "" CACHE STRING "Daemon engine source dir")
+set(DAEMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/daemon" CACHE PATH "Daemon engine source dir")
 
 set(Daemon_OUT ${CMAKE_CURRENT_BINARY_DIR})
 add_subdirectory("${DAEMON_DIR}" daemon_build)
