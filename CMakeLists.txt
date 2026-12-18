@@ -2,6 +2,9 @@
 cmake_minimum_required(VERSION 3.12)
 project(smokinguns C CXX)
 
+# Force Saigo since the sgame miscompiles with PNaCl
+set(USE_NACL_SAIGO 1)
+
 set(DAEMON_DIR "${CMAKE_CURRENT_SOURCE_DIR}/daemon" CACHE PATH "Daemon engine source dir")
 
 set(Daemon_OUT ${CMAKE_CURRENT_BINARY_DIR})
