@@ -619,8 +619,9 @@ static cvarTable_t		cvarTable[] = {
 	{ &cg_timescale, "timescale", "1", 0},
 	{ &cg_cameraMode, "com_cameraMode", "0", CVAR_CHEAT},
 
-	{ &pmove_fixed, "pmove_fixed", "0", 0},
-	{ &pmove_msec, "pmove_msec", "8", 0},
+	// DAEMON_TODO2: sync pmove params
+	{ &pmove_fixed, "pmove_fixed", "1", 0},
+	{ &pmove_msec, "pmove_msec", "20", 0},
 	{ &cg_noTaunt, "cg_noTaunt", "0", CVAR_ARCHIVE},
 //unlagged - client options
 	{ &cg_delag, "cg_delag", "1", CVAR_ARCHIVE | CVAR_USERINFO },
